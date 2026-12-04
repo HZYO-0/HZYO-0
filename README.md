@@ -37,5 +37,5 @@
    解决 ONNX `opset 12 → 13` per-channel `DequantizeLinear(axis)` 规范问题；从图级标定出 YOLOv8 输出 `Concat`（`scale=2.539, zp=4`）导致置信度归零的数学根因，排除 `/model.22/` 后 Recall 从 **0% 恢复至 100%**（IoU `0.9965`、体积 `-56.5%`、CPU 8T `1.13×`）；同步验证 ConvNeXt V2 在无 AVX-512 VNNI 的桌面 x86 CPU 上 INT8 反慢 `19%–30%`，形成数据驱动的 FP32 留存决策。
 3. **[YQM PyTorch ↔ ONNX ↔ ncnn 位级同源核查与跨框架对齐](https://github.com/HZYO-0/edge-vision-inference-benchmarks/tree/main/yqm-cross-framework-parity)**  
    通过 C++ ncnn 桥接与 85 层卷积（`7,200,480` 核元素 + `17,891` bias）逐位核验锁定生产权重血统，定位 Android PSA Attention 静态 `Reshape`（`800` vs `640`）尺寸失配，并完成 9 张高密度田间样图（897 穗）与 29 张带标注样本的双口径三端对齐。
-4. **[YQM Android 真机 ncnn 分段基准（进行中）](https://github.com/HZYO-0/edge-vision-inference-benchmarks/tree/main/yqm-android-ncnn-benchmark)**  
-   独立 ARM64 基准工程，用于测量骁龙真机 `1T vs 4T` 分段延迟、加速比与内存占用（待真机跑完后补充实测数据）。
+4. **[YQM Android 真机 ncnn 分段基准（骁龙 8 至尊版）](https://github.com/HZYO-0/edge-vision-inference-benchmarks/tree/main/yqm-android-ncnn-benchmark)**  
+   在 realme GT 7 Pro（`SM8750`, `arm64-v8a`）上完成全部内存预解码真机实测：冷加载 `21 ms`，640 单图 `1T→4T→8T` P50 为 **`163.6 → 76.2 → 48.3 ms`（3.39×）**，前后处理+JNI 合计仅占 **`2.1 ms`（2.7%）**，活进程 Total PSS **`226.3 MiB`**，并实锤了 800 静态 `.param` 强跑 640 的不崩溃静默退化（IoU 跌至 `0.9008`）。

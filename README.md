@@ -8,6 +8,33 @@
 
 ---
 
+## 实机与桌面软件演示（Live Demos）
+
+<table>
+  <tr>
+    <th align="center" width="32%">Android 端侧麦穗密集检测（YieldQuant-M）</th>
+    <th align="center" width="68%">多任务病害推理与离线分析软件（STB-Diastudio）</th>
+  </tr>
+  <tr>
+    <td align="center" valign="middle">
+      <img src="./assets/yqm_demo.gif" width="230" alt="YieldQuant-M Android On-Device Demo" />
+    </td>
+    <td align="center" valign="middle">
+      <img src="./assets/stb_demo.gif" width="560" alt="STB-Diastudio Desktop Inference & Review Demo" />
+    </td>
+  </tr>
+  <tr>
+    <td valign="top">
+      <sub>真机（骁龙 8 至尊版）<b>ncnn FP16（14.47 MB）+ C++/JNI</b> 实跑：加载模型 → 选取 3159×3159 高密度田间大图 → 自适应分块推理（<b>124 穗 / 293 ms</b>）→ 缩放核验与本地记录归档。</sub>
+    </td>
+    <td valign="top">
+      <sub>Windows 离线桌面端（<b>ONNX Runtime 多后端，脱离 PyTorch</b>）：二维码自动裁叶（YOLOv8s-seg + pyzbar）→ ConvNeXt V2-Tiny 双任务病斑分割与孢子计数热图 → 结构化结果表 → <b>异常人工复核与单图重跑闭环</b>。</sub>
+    </td>
+  </tr>
+</table>
+
+---
+
 ## 核心技术栈
 
 - **原生与跨平台开发**：C++（Android NDK / JNI 桥接 / ncnn 内存池配置 / 原生前后处理）、Python、Java、CMake

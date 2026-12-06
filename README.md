@@ -1,7 +1,7 @@
 # 何子洋 · Ziyang He
 
 **端侧视觉部署 / 视觉推理工程实习生**<br>
-南京农业大学农业工程硕博连读 · 2026.12–2027.04 可全职实习，接受异地或远程<br>
+南京农业大学农业工程硕博连读 · 2026.12–2027.06 可全职实习（6 个月），接受异地或远程<br>
 ✉️ [heziyang@stu.njau.edu.cn](mailto:heziyang@stu.njau.edu.cn)
 
 ![C++](https://img.shields.io/badge/C%2B%2B-334155?style=flat-square&logo=cplusplus&logoColor=white)
